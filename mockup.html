@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="assets/logo.svg" type="image/x-icon">
+    <title>Infotech | Mockup</title>
+
+    <!-- Stylesheet imports -->
+    <link rel="stylesheet" href="mockup.css">
+    <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="hero.css">
+    <link rel="stylesheet" href="feature.css">
+</head>
+
+<body>
+    <!-- Navigation Header -->
+    <header>
+        <div class="nav-container">
+            <!-- Logo section -->
+            <div class="logo-container">
+                <div class="logo-image">
+                    <img src="assets/logo.svg" alt="Logo">
+                </div>
+                <div class="logo-text">
+                    <h2>Resume Craft</h2>
+                    <p>Crafting Your Future</p>
+                </div>
+            </div>
+
+            <!-- Navigation links - dynamically generated -->
+            <nav>
+                <ul class="nav-links"></ul>
+            </nav>
+
+            <button class="cta-btn">Get A Quote</button>
+
+            <!-- Hamburger menu for mobile -->
+            <button class="mobile-menu-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Dark overlay for mobile menu -->
+        <div class="nav-overlay"></div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <div id="hero-container">
+            <div id="hero">
+                <!-- Left side - Text content -->
+                <div class="hero-text">
+                    <h1>Your Resume <strong>Deserves A Yes</strong> Let's Make It Happen</h1>
+                    <p>If your resume isn’t getting responses, it’s time for an upgrade. Get an ATS-optimized resume
+                        crafted
+                        by HR experts to help you land more interviews. Our resumes are designed to get your foot in the
+                        door and place your name at the top of the shortlist.</p>
+                    <div id="hero-cta-buttons">
+                        <button class="primary-btn">RESUME PACKAGES</button>
+                        <button class="secondary-btn">CONTACT US</button>
+                    </div>
+                </div>
+
+                <!-- Right side - Image with decorative elements -->
+                <div class="hero-image">
+                    <!-- Background circles -->
+                    <div class="hero-image-eclipse-outer"></div>
+                    <div class="hero-image-eclipse-inner"></div>
+
+                    <!-- Rating card -->
+                    <div class="hero-image-rating-container">
+                        <div class="rating">4.9</div>
+                        <div class="rating-info">
+                            <!-- 5-star rating display -->
+                            <div class="stars">
+                                <div class="star"></div>
+                                <div class="star"></div>
+                                <div class="star"></div>
+                                <div class="star"></div>
+                                <div class="star"></div>
+                            </div>
+                            <h2>Instructor Rating</h2>
+                        </div>
+                    </div>
+
+                    <!-- Stats card -->
+                    <div class="hero-image-info-container">
+                        <div class="hat-icon"></div>
+                        <div class="info-text">
+                            <h3>260+</h3>
+                            <p>Online Resume Created</p>
+                        </div>
+                    </div>
+                    <img src="assets/hero-img.png" alt="Hero Image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div id="features-container">
+            <div id="feature-section">
+                <h2 id="what-you-get">What You Get</h2>
+                <p id="what-you-get-description">You&apos;re not just another applicant and your resume shouldn&apos;t
+                    look like one</p>
+
+                <!-- Features grid - populated by JS -->
+                <div class="features-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <script defer>
+        // Generate navigation links dynamically
+        const navLinks = [
+            { name: "Home", url: "#" },
+            { name: "About", url: "#" },
+            { name: "Services", url: "#" },
+            { name: "Contact", url: "#" }
+        ]
+
+        const ul = document.querySelector("nav ul");
+        navLinks.forEach(link => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = link.url;
+            a.textContent = link.name;
+            li.appendChild(a);
+            ul.appendChild(li);
+        });
+
+        // Mobile menu functionality
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinksMenu = document.querySelector('.nav-links');
+        const navOverlay = document.querySelector('.nav-overlay');
+        const body = document.body;
+
+        // Toggle mobile menu open/closed
+        function toggleMobileMenu() {
+            mobileMenuToggle.classList.toggle('active');
+            navLinksMenu.classList.toggle('active');
+            navOverlay.classList.toggle('active');
+
+            // Prevent scrolling when menu is open
+            if (navLinksMenu.classList.contains('active')) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = '';
+            }
+        }
+
+        // Event listeners for menu toggle and overlay
+        mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+        navOverlay.addEventListener('click', toggleMobileMenu);
+
+        // Close menu when clicking any nav link
+        const navLinkElements = document.querySelectorAll('.nav-links a');
+        navLinkElements.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinksMenu.classList.contains('active')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Close menu on window resize if screen becomes desktop-sized
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 1023 && navLinksMenu.classList.contains('active')) {
+                toggleMobileMenu();
+            }
+        });
+    </script>
+
+    <script defer>
+        // Features data
+        const features = [
+            {
+                title: "A Resume That Passes ATS Filters",
+                description: "Get a professionally written, keyword-optimized resume that lands in recruiter inboxes—not rejection piles.",
+                icon: "assets/feature-1.svg"
+            },
+            {
+                title: "A Cover Letter That Gets Read",
+                description: "Stand out with a cover letter that speaks directly to the role and reflects your strengths.",
+                icon: "assets/feature-2.svg"
+            },
+            {
+                title: "A LinkedIn Profile That Works For You",
+                description: "Attract the right eyes, start conversations, and show up in recruiter searches.",
+                icon: "assets/feature-3.svg"
+            },
+            {
+                title: "Interview Confidence",
+                description: "Interview preparation with real HR professionals so you speak clearly, confidently, and convincingly.",
+                icon: "assets/feature-4.svg"
+            }
+        ];
+
+        // Render features dynamically
+        const featuresContainer = document.querySelector(".features-grid");
+        features.forEach(feature => {
+            const featureDiv = document.createElement("div");
+            featureDiv.classList.add("feature");
+
+            const iconDiv = document.createElement("div");
+            iconDiv.classList.add("feature-icon");
+            const iconImg = document.createElement("img");
+            iconImg.src = feature.icon;
+            iconImg.alt = `${feature.title} Icon`;
+            iconDiv.appendChild(iconImg);
+
+            const title = document.createElement("h3");
+            title.textContent = feature.title;
+
+            const description = document.createElement("p");
+            description.textContent = feature.description;
+
+            const iconTitleDiv = document.createElement("div");
+            iconTitleDiv.classList.add("icon-title");
+            iconTitleDiv.appendChild(iconDiv);
+            iconTitleDiv.appendChild(title);
+
+            featureDiv.appendChild(iconTitleDiv);
+            featureDiv.appendChild(description);
+
+            featuresContainer.appendChild(featureDiv);
+        });
+    </script>
+</body>
+
+</html>
